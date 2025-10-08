@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Portal</title>
+  <style>
+    :root {
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --accent:#2463ff;
+      --muted:#6b7280;
+      --radius:14px;
+      --max-width:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background:linear-gradient(180deg,#f6f8fb,#ffffff);
+      color:#111827;
+      line-height:1.5;
+    }
+    /* Header */
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0.8rem 1.2rem;
+      max-width:var(--max-width);
+      margin:auto;
+    }
+    .logo{font-weight:700;font-size:1.3rem;color:var(--accent);}
+    nav{display:flex;gap:0.75rem;align-items:center;}
+    nav a{
+      text-decoration:none;
+      color:#111827;
+      font-weight:600;
+      padding:0.4rem 0.7rem;
+      border-radius:8px;
+    }
+    nav a.active{background:rgba(36,99,255,0.12);color:var(--accent);}
+    button.btn-signin{
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      border-radius:10px;
+      padding:0.45rem 0.9rem;
+      font-weight:600;
+      cursor:pointer;
+    }
+    footer{
+      text-align:center;
+      padding:1rem;
+      color:var(--muted);
+    }
+
+    /* Sections Common */
+    section.page {
+      display:none;
+      max-width:var(--max-width);
+      margin:1.2rem auto;
+      padding:1rem;
+    }
+    section.active{display:block;}
+
+    /* Home Section */
+    .home-hero{
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:1rem;
+    }
+    .hero-left{
+      background:linear-gradient(180deg,rgba(36,99,255,0.04),rgba(36,99,255,0.01));
+      border-radius:var(--radius);
+      padding:1.3rem;
+    }
+    .hero-left h1{margin-bottom:0.5rem;font-size:1.8rem;}
+    .lead{color:var(--muted);margin-bottom:1rem;}
+    .cta-row{display:flex;gap:0.75rem;}
+    .btn{
+      display:inline-block;
+      padding:0.6rem 0.9rem;
+      border-radius:10px;
+      text-decoration:none;
+      background:var(--accent);
+      color:#fff;
+      font-weight:700;
+    }
+    .btn.ghost{background:transparent;border:1px solid rgba(36,99,255,0.12);color:var(--accent);}
+    .card{
+      background:#fff;
+      border-radius:12px;
+      padding:1rem;
+      box-shadow:0 6px 18px rgba(16,24,40,0.06);
+      margin-bottom:1rem;
+    }
+    .quick-links ul{list-style:none;padding:0;}
+    .quick-links li{margin:0.3rem 0;}
+    .quick-links a{text-decoration:none;color:#0f172a;font-weight:600;}
+    .events p{color:var(--muted);}
+    
+    /* About Section */
+    .about-content{
+      display:grid;
+      grid-template-columns:1fr 300px;
+      gap:1.25rem;
+    }
+    .intro{
+      background:#fff;
+      padding:1.2rem;
+      border-radius:12px;
+      box-shadow:0 8px 24px rgba(15,23,42,0.04);
+    }
+    .intro h1{margin-bottom:0.6rem;}
+    .summary{color:var(--muted);}
+    .features{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:0.8rem;
+      margin-top:1rem;
+    }
+    .feature{
+      background:#fbfdff;
+      padding:0.9rem;
+      border-radius:10px;
+      border:1px solid rgba(36,99,255,0.04);
+    }
+    .side-panel .card{margin-bottom:0.9rem;}
+
+    /* Registration Section */
+    .reg-main{
+      display:grid;
+      grid-template-columns:1fr 300px;
+      gap:1rem;
+    }
+    .form-panel{
+      background:#fff;
+      padding:1.2rem;
+      border-radius:12px;
+      box-shadow:0 10px 30px rgba(2,6,23,0.04);
+    }
+    .reg-form .row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:0.75rem;
+      margin-bottom:0.75rem;
+    }
+    .reg-form label{display:block;font-weight:600;}
+    .reg-form input,.reg-form select{
+      width:100%;
+      margin-top:0.3rem;
+      padding:0.55rem;
+      border:1px solid #e6e9f0;
+      border-radius:8px;
+      font-size:0.95rem;
+    }
+    .courses-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:0.5rem;
+      margin:0.6rem 0 1rem;
+    }
+    .course{
+      background:#fbfdff;
+      border-radius:8px;
+      padding:0.45rem;
+      border:1px solid rgba(36,99,255,0.04);
+      font-weight:600;
+      display:flex;
+      gap:0.5rem;
+      align-items:center;
+    }
+    .form-actions{display:flex;gap:0.6rem;}
+    .btn.submit{background:var(--accent);color:#fff;}
+    .btn.ghost{background:transparent;border:1px solid rgba(36,99,255,0.12);color:var(--accent);}
+    .info-panel .card{box-shadow:0 6px 18px rgba(10,20,40,0.04);}
+    
+    @media(max-width:900px){
+      .home-hero,.about-content,.reg-main{grid-template-columns:1fr;}
+      .reg-form .row{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">UniPortal</div>
+    <nav>
+      <a href="#" class="active" data-target="home">Home</a>
+      <a href="#" data-target="about">About</a>
+      <a href="#" data-target="registration">Registration</a>
+      <button class="btn-signin">Sign in</button>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="home-hero">
+      <div class="hero-left">
+        <h1>Welcome to your academic companion</h1>
+        <p class="lead">
+          This platform provides easy access to your <strong>grades, attendance, timetable, and course resources</strong>.
+          Track your progress, explore new subjects, and stay updated with campus events — all from one place.
+        </p>
+        <div class="cta-row">
+          <a href="#" class="btn" data-target="registration">Register for Courses</a>
+          <a href="#" class="btn ghost" data-target="about">Learn More</a>
+        </div>
+      </div>
+      <aside>
+        <div class="card quick-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">My Grades</a></li>
+            <li><a href="#">Attendance</a></li>
+            <li><a href="#">Timetable</a></li>
+            <li><a href="#">Course Materials</a></li>
+          </ul>
+        </div>
+        <div class="card events">
+          <h3>Upcoming Events</h3>
+          <p>No events scheduled — check back later.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="page">
+    <div class="about-content">
+      <article class="intro">
+        <h1>About Your Academic Portal</h1>
+        <p class="summary">
+          This platform supports your academic journey by providing easy access to your
+          <strong>grades, attendance, timetable, and course resources</strong>.
+          Whether you're tracking progress, exploring new subjects, or staying up-to-date with campus events — this
+          portal is your academic companion.
+        </p>
+        <div class="features">
+          <div class="feature">
+            <h3>Track Progress</h3>
+            <p>View grades and assessments in one dashboard to monitor performance over time.</p>
+          </div>
+          <div class="feature">
+            <h3>Manage Attendance</h3>
+            <p>Check attendance records and notifications for missing classes.</p>
+          </div>
+          <div class="feature">
+            <h3>Timetable & Resources</h3>
+            <p>Access your weekly schedule and download course materials easily.</p>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-panel">
+        <div class="card">
+          <h4>Need help?</h4>
+          <p>Email: <a href="mailto:support@uniplatform.edu">support@uniplatform.edu</a></p>
+        </div>
+        <div class="card">
+          <h4>Portal motto</h4>
+          <p><em>Your learning, your growth, your achievements.</em></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- REGISTRATION -->
+  <section id="registration" class="page">
+    <div class="reg-main">
+      <section class="form-panel">
+        <h1>Course Registration</h1>
+        <p class="muted">Fill the form below to register for courses in the upcoming semester.</p>
+
+        <form class="reg-form">
+          <div class="row">
+            <label>Full Name
+              <input type="text" name="fullname" placeholder="Your full name" required>
+            </label>
+            <label>Student ID
+              <input type="text" name="studentid" placeholder="e.g. 24CS005" required>
+            </label>
+          </div>
+
+          <div class="row">
+            <label>Email
+              <input type="email" name="email" placeholder="you@university.edu" required>
+            </label>
+            <label>Semester
+              <select name="semester" required>
+                <option value="">Select</option>
+                <option>Semester 1</option>
+                <option>Semester 2</option>
+                <option>Semester 3</option>
+              </select>
+            </label>
+          </div>
+
+          <label>Choose Courses</label>
+          <div class="courses-grid">
+            <label class="course"><input type="checkbox"> Data Structures</label>
+            <label class="course"><input type="checkbox"> Database Systems</label>
+            <label class="course"><input type="checkbox"> Operating Systems</label>
+            <label class="course"><input type="checkbox"> Computer Networks</label>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn submit" type="submit">Submit</button>
+            <button class="btn ghost" type="reset">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="info-panel">
+        <div class="card">
+          <h4>Note</h4>
+          <p class="muted">Ensure you meet prerequisites before registering. Contact your advisor for approval.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> UniPortal — Your learning, your growth, your achievements.
+  </footer>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navigation switching logic
+    const navLinks = document.querySelectorAll('nav a, .btn[data-target]');
+    const pages = document.querySelectorAll('.page');
+    navLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = link.dataset.target;
+        if (!target) return;
+        pages.forEach(p => p.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        document.querySelector(`nav a[data-target="${target}"]`)?.classList.add('active');
+        window.scrollTo({top:0,behavior:"smooth"});
+      });
+    });
+
+    // Basic form handler
+    document.querySelector('.reg-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      alert('Registration submitted successfully!');
+    });
+  </script>
+</body>
+</html>
